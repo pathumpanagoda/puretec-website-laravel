@@ -1,0 +1,57 @@
+@extends('layouts.app')
+
+@section('title', 'Free Services')
+@section('description', "Explore Puretec's complimentary IT solutions and services designed to help you get started.")
+
+@section('content')
+<div class="listing-page">
+  <section class="listing-hero">
+    <div class="container">
+      <div class="section-header centered animate-on-scroll">
+        <div class="section-header-line"></div>
+        <h1 class="section-header-title">Free Services</h1>
+        <p class="section-header-subtitle">
+          Explore our complimentary IT solutions designed to kickstart your digital journey.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" style="padding-bottom: var(--space-5xl);">
+    @if($services->isEmpty())
+      <div class="listing-empty animate-on-scroll scale-in">
+        <i class="fas fa-hand-holding-heart listing-empty-icon"></i>
+        <h3>No free services available right now</h3>
+        <p>Check back later for updates.</p>
+      </div>
+    @else
+      <div class="listing-grid">
+        @foreach($services as $index => $service)
+        <div class="service-card animate-on-scroll stagger-{{ ($index % 4) + 1 }}">
+          <div class="product-card-image-wrapper">
+            @if($service->imageUrl)
+              <img src="{{ asset($service->imageUrl) }}" alt="{{ $service->title }}" class="product-card-image">
+            @else
+              <div class="product-card-placeholder">
+                <span style="font-size: 3rem; opacity: 0.5;">{{ $service->icon }}</span>
+              </div>
+            @endif
+            <div class="product-card-image-overlay"></div>
+          </div>
+
+          <div class="product-card-content">
+            <h3 class="product-card-name">{{ $service->title }}</h3>
+            <p class="product-card-description">{{ \Illuminate\Support\Str::limit($service->description, 120) }}</p>
+          </div>
+
+          <div class="product-card-action-row">
+            <a href="{{ route('free-services.show', $service->id) }}" class="btn btn-gold" style="width: 100%; text-align: center;">Learn More</a>
+          </div>
+          <div class="product-card-border-glow"></div>
+        </div>
+        @endforeach
+      </div>
+    @endif
+  </section>
+</div>
+@endsection
