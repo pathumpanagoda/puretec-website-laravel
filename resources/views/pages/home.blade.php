@@ -425,5 +425,5 @@
 @endsection
 
 @push('scripts')
-<script src="{{ asset('js/hero.js') }}?v=2.2"></script>
+<script src="{{ asset('js/hero.js') }}?v=2.4"></script>
 @endpush

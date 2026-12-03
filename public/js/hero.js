@@ -18,7 +18,7 @@
     let width = 0;
     let height = 0;
     const pointer = { x: null, y: null, active: false };
-    const PARTICLE_COUNT = window.innerWidth < 768 ? 28 : 54;
+    const PARTICLE_COUNT = window.innerWidth < 768 ? 34 : 68;
 
     function resize() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -33,10 +33,10 @@
       return {
         x: Math.random() * width,
         y: Math.random() * height,
-        size: Math.random() * 1.9 + 0.5,
-        speedX: (Math.random() - 0.5) * 0.34,
-        speedY: (Math.random() - 0.5) * 0.34,
-        opacity: Math.random() * 0.45 + 0.14,
+        size: Math.random() * 2.1 + 0.8,
+        speedX: (Math.random() - 0.5) * 0.36,
+        speedY: (Math.random() - 0.5) * 0.36,
+        opacity: Math.random() * 0.5 + 0.24,
         pulse: Math.random() * Math.PI * 2,
         tone: index % 2 === 0 ? 'gold' : 'silver',
       };
@@ -50,14 +50,27 @@
     }
 
     function getPalette() {
-      return { gold: '226, 184, 59', silver: '210, 220, 234' };
+      return { gold: '240, 198, 72', silver: '220, 228, 240' };
     }
 
     function drawParticle(p, palette) {
-      const currentOpacity = p.opacity * (0.5 + 0.5 * Math.sin(p.pulse));
+      let currentOpacity = p.opacity * (0.55 + 0.45 * Math.sin(p.pulse));
+      let radius = p.size;
       const rgb = palette[p.tone];
+
+      if (pointer.active && pointer.x !== null) {
+        const pdx = p.x - pointer.x;
+        const pdy = p.y - pointer.y;
+        const pDist = Math.sqrt(pdx * pdx + pdy * pdy);
+        if (pDist < 225) {
+          const boost = 1 - pDist / 225;
+          currentOpacity = Math.min(1, currentOpacity + boost * 0.45);
+          radius += boost * 0.9;
+        }
+      }
+
       ctx.beginPath();
-      ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
       ctx.fillStyle = `rgba(${rgb}, ${currentOpacity})`;
       ctx.fill();
     }
@@ -68,8 +81,8 @@
           const dx = particles[i].x - particles[j].x;
           const dy = particles[i].y - particles[j].y;
           const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 145) {
-            const opacity = (1 - dist / 145) * 0.13;
+          if (dist < 165) {
+            const opacity = (1 - dist / 165) * 0.22;
             const rgb = particles[i].tone === particles[j].tone
               ? palette[particles[i].tone]
               : palette.silver;
@@ -77,7 +90,7 @@
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
             ctx.strokeStyle = `rgba(${rgb}, ${opacity})`;
-            ctx.lineWidth = 0.65;
+            ctx.lineWidth = 0.85;
             ctx.stroke();
           }
         }
@@ -86,17 +99,28 @@
           const pdx = particles[i].x - pointer.x;
           const pdy = particles[i].y - pointer.y;
           const pDist = Math.sqrt(pdx * pdx + pdy * pdy);
-          if (pDist < 175) {
-            const pOpacity = (1 - pDist / 175) * 0.25;
-            const rgb = palette[particles[i].tone];
+          if (pDist < 225) {
+            const pOpacity = (1 - pDist / 225) * 0.55;
+            const rgb = particles[i].tone === 'gold' ? palette.gold : palette.silver;
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(pointer.x, pointer.y);
             ctx.strokeStyle = `rgba(${rgb}, ${pOpacity})`;
-            ctx.lineWidth = 0.8;
+            ctx.lineWidth = 1.15;
             ctx.stroke();
           }
         }
+      }
+
+      if (pointer.active && pointer.x !== null) {
+        const glow = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 90);
+        glow.addColorStop(0, `rgba(${palette.gold}, 0.24)`);
+        glow.addColorStop(0.5, `rgba(${palette.gold}, 0.07)`);
+        glow.addColorStop(1, 'rgba(240, 198, 72, 0)');
+        ctx.beginPath();
+        ctx.arc(pointer.x, pointer.y, 90, 0, Math.PI * 2);
+        ctx.fillStyle = glow;
+        ctx.fill();
       }
     }
 
