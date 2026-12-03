@@ -29,9 +29,9 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <!-- CSS -->
-  <link rel="stylesheet" href="{{ asset('css/globals.css') }}?v=2.2">
-  <link rel="stylesheet" href="{{ asset('css/components.css') }}?v=2.2">
-  <link rel="stylesheet" href="{{ asset('css/pages.css') }}?v=2.2">
+  <link rel="stylesheet" href="{{ asset('css/globals.css') }}?v=2.3">
+  <link rel="stylesheet" href="{{ asset('css/components.css') }}?v=2.3">
+  <link rel="stylesheet" href="{{ asset('css/pages.css') }}?v=2.3">
 
   <!-- Theme init (prevent flash) -->
   <script>

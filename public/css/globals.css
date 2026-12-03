@@ -101,11 +101,11 @@
   --space-4xl: 6rem;
   --space-5xl: 7.5rem;
 
-  /* Border Radius */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
-  --radius-xl: 22px;
+  /* Border Radius — Sharp Architectural */
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
   --radius-full: 9999px;
 
   /* Transitions */
@@ -335,18 +335,19 @@ img {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
-  padding: 0.82rem 1.85rem;
-  border-radius: 12px;
+  gap: 0.6rem;
+  padding: 0.85rem 1.85rem;
+  border-radius: 0;
   font-family: var(--font-sans);
   font-weight: 600;
-  font-size: 0.94rem;
+  font-size: 0.88rem;
   cursor: pointer;
   border: none;
   transition: all var(--transition-base);
   position: relative;
   overflow: hidden;
-  letter-spacing: 0.015em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .btn i {
