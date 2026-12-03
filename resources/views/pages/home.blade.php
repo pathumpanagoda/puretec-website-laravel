@@ -15,8 +15,9 @@
 
   <div class="hero-content">
     <div class="hero-eyebrow animate-on-scroll">
-      <span class="hero-eyebrow-dot"></span>
-      <span>Welcome to Puretec</span>
+      <span class="hero-eyebrow-rule" aria-hidden="true"></span>
+      <span>Enterprise Software &amp; Digital Solutions</span>
+      <span class="hero-eyebrow-rule hero-eyebrow-rule-right" aria-hidden="true"></span>
     </div>
 
     <div class="hero-cover-logo-wrapper animate-on-scroll stagger-1">

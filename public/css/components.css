@@ -493,28 +493,39 @@
 .hero-eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  padding: 0.5rem 1.15rem;
-  border-radius: 0;
-  background: linear-gradient(90deg, rgba(226, 184, 59, 0.1), rgba(203, 212, 224, 0.08));
-  border: 1px solid rgba(226, 184, 59, 0.32);
-  backdrop-filter: blur(10px);
-  color: var(--accent-silver-light);
+  gap: 0.9rem;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--accent-gold-light);
   font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  line-height: 1;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  line-height: 1.2;
   margin-bottom: var(--space-xl);
   text-transform: uppercase;
 }
 
-.hero-eyebrow-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent-gold-light);
-  box-shadow: 0 0 10px var(--accent-gold);
-  animation: pulse 2s ease-in-out infinite;
+.hero-eyebrow-rule {
+  width: 36px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-gold));
+  flex-shrink: 0;
+}
+
+.hero-eyebrow-rule-right {
+  background: linear-gradient(90deg, var(--accent-silver), transparent);
+}
+
+@media (max-width: 480px) {
+  .hero-eyebrow {
+    gap: 0.55rem;
+    letter-spacing: 0.16em;
+    font-size: 0.66rem;
+  }
+  .hero-eyebrow-rule {
+    width: 18px;
+  }
 }
 
 .hero-cover-logo-wrapper {
