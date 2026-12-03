@@ -29,7 +29,7 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    function createParticle() {
+    function createParticle(index) {
       return {
         x: Math.random() * width,
         y: Math.random() * height,
@@ -38,37 +38,44 @@
         speedY: (Math.random() - 0.5) * 0.34,
         opacity: Math.random() * 0.45 + 0.14,
         pulse: Math.random() * Math.PI * 2,
+        tone: index % 2 === 0 ? 'gold' : 'silver',
       };
     }
 
     function initParticles() {
       particles = [];
       for (let i = 0; i < PARTICLE_COUNT; i++) {
-        particles.push(createParticle());
+        particles.push(createParticle(i));
       }
     }
 
-    function getGoldRgb() {
+    function getPalette() {
       const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-      return isLight ? '169, 126, 31' : '226, 186, 86';
+      return isLight
+        ? { gold: '176, 131, 24', silver: '90, 102, 118' }
+        : { gold: '226, 184, 59', silver: '210, 220, 234' };
     }
 
-    function drawParticle(p, rgb) {
+    function drawParticle(p, palette) {
       const currentOpacity = p.opacity * (0.5 + 0.5 * Math.sin(p.pulse));
+      const rgb = palette[p.tone];
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
       ctx.fillStyle = `rgba(${rgb}, ${currentOpacity})`;
       ctx.fill();
     }
 
-    function drawConnections(rgb) {
+    function drawConnections(palette) {
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x;
           const dy = particles[i].y - particles[j].y;
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < 145) {
-            const opacity = (1 - dist / 145) * 0.12;
+            const opacity = (1 - dist / 145) * 0.13;
+            const rgb = particles[i].tone === particles[j].tone
+              ? palette[particles[i].tone]
+              : palette.silver;
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(particles[j].x, particles[j].y);
@@ -83,7 +90,8 @@
           const pdy = particles[i].y - pointer.y;
           const pDist = Math.sqrt(pdx * pdx + pdy * pdy);
           if (pDist < 175) {
-            const pOpacity = (1 - pDist / 175) * 0.24;
+            const pOpacity = (1 - pDist / 175) * 0.25;
+            const rgb = palette[particles[i].tone];
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
             ctx.lineTo(pointer.x, pointer.y);
@@ -97,7 +105,7 @@
 
     function animate() {
       ctx.clearRect(0, 0, width, height);
-      const rgb = getGoldRgb();
+      const palette = getPalette();
 
       particles.forEach(p => {
         p.x += p.speedX;
@@ -109,10 +117,10 @@
         if (p.y < 0) p.y = height;
         if (p.y > height) p.y = 0;
 
-        drawParticle(p, rgb);
+        drawParticle(p, palette);
       });
 
-      drawConnections(rgb);
+      drawConnections(palette);
       animationId = requestAnimationFrame(animate);
     }
 

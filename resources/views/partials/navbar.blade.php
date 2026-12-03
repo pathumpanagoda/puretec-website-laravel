@@ -8,7 +8,7 @@
       </div>
       <div class="navbar-brand-divider"></div>
       <div class="navbar-brand-text">
-        <span class="navbar-brand-name">PURETEC</span>
+        <span class="navbar-brand-name"><span class="brand-pure">PURE</span><span class="brand-tec">TEC</span></span>
         <span class="navbar-brand-tagline">Refined Technology</span>
       </div>
     </a>
@@ -73,7 +73,7 @@
   <div class="navbar-drawer-header">
     <div class="navbar-drawer-brand">
       <img src="{{ asset('assets/logo.png') }}" alt="Puretec" class="navbar-logo">
-      <span class="navbar-brand-name">PURETEC</span>
+      <span class="navbar-brand-name"><span class="brand-pure">PURE</span><span class="brand-tec">TEC</span></span>
     </div>
     <button class="navbar-close-btn" aria-label="Close menu">
       <i class="fas fa-times"></i>
