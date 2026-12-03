@@ -1,5 +1,5 @@
 <!-- Navbar -->
-<nav class="navbar" id="navbar">
+<nav class="navbar {{ request()->routeIs('home') ? 'navbar-over-hero' : 'navbar-solid' }}" id="navbar">
   <div class="navbar-container">
     <!-- Brand -->
     <a href="{{ route('home') }}" class="navbar-brand">
@@ -36,15 +36,6 @@
         <span class="underline"></span>
       </a>
 
-      <div class="navbar-divider"></div>
-
-      <!-- Theme Toggle -->
-      <button class="theme-toggle" aria-label="Toggle theme" data-active="false">
-        <div class="theme-toggle-thumb">
-          <span class="theme-toggle-icon">🌙</span>
-        </div>
-      </button>
-
       <a href="{{ route('contact.index') }}" class="navbar-cta-btn">
         <span>Start Project</span>
         <i class="fas fa-arrow-right"></i>
@@ -53,11 +44,6 @@
 
     <!-- Mobile Controls -->
     <div class="navbar-mobile-controls">
-      <button class="theme-toggle" aria-label="Toggle theme" data-active="false">
-        <div class="theme-toggle-thumb">
-          <span class="theme-toggle-icon">🌙</span>
-        </div>
-      </button>
       <button class="navbar-hamburger" aria-label="Open menu">
         <i class="fas fa-bars" style="font-size: 1.2rem;"></i>
       </button>

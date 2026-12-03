@@ -1,40 +1,10 @@
 // ============================================
 // PURETEC - Main JavaScript
-// Theme toggle, navbar, toast, scroll
+// Navbar, toast, scroll, spotlights
 // ============================================
 
 (function () {
   'use strict';
-
-  // ====== THEME TOGGLE ======
-  const savedTheme = localStorage.getItem('puretec-theme') || 'dark';
-  document.documentElement.setAttribute('data-theme', savedTheme);
-
-  function initThemeToggle() {
-    const toggles = document.querySelectorAll('.theme-toggle');
-    toggles.forEach(toggle => {
-      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-      toggle.setAttribute('data-active', isLight ? 'true' : 'false');
-      updateToggleIcon(toggle, isLight);
-
-      toggle.addEventListener('click', () => {
-        const currentTheme = document.documentElement.getAttribute('data-theme');
-        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', newTheme);
-        localStorage.setItem('puretec-theme', newTheme);
-        const isNowLight = newTheme === 'light';
-        toggles.forEach(t => {
-          t.setAttribute('data-active', isNowLight ? 'true' : 'false');
-          updateToggleIcon(t, isNowLight);
-        });
-      });
-    });
-  }
-
-  function updateToggleIcon(toggle, isLight) {
-    const icon = toggle.querySelector('.theme-toggle-icon');
-    if (icon) icon.textContent = isLight ? '☀️' : '🌙';
-  }
 
   // ====== NAVBAR SCROLL ======
   function initNavbarScroll() {
@@ -210,7 +180,6 @@
 
   // ====== INIT ======
   document.addEventListener('DOMContentLoaded', () => {
-    initThemeToggle();
     initNavbarScroll();
     initScrollProgress();
     initMobileDrawer();

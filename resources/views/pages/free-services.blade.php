@@ -18,7 +18,8 @@
     </div>
   </section>
 
-  <section class="container" style="padding-bottom: var(--space-5xl);">
+  <section class="listing-body surface-light">
+    <div class="container">
     @if($services->isEmpty())
       <div class="listing-empty animate-on-scroll scale-in">
         <i class="fas fa-hand-holding-heart listing-empty-icon"></i>
@@ -56,6 +57,7 @@
         @endforeach
       </div>
     @endif
+    </div>
   </section>
 </div>
 @endsection

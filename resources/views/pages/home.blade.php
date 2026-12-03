@@ -56,7 +56,7 @@
 </section>
 
 <!-- Capabilities Bento Section -->
-<section class="capabilities-section" id="capabilities">
+<section class="capabilities-section surface-light" id="capabilities">
   <div class="container">
     <div class="section-header centered animate-on-scroll">
       <div class="section-eyebrow-tag">What We Engineer</div>
@@ -131,7 +131,7 @@
 
 <!-- Partners Section -->
 @if($partners->isNotEmpty())
-<section class="partners-section" id="partners">
+<section class="partners-section surface-light-alt" id="partners">
   <div class="partners-bg-glow"></div>
   <div class="partners-bg-grid"></div>
 
@@ -195,7 +195,8 @@
 
 <!-- Featured Products Section -->
 @if($products->isNotEmpty())
-  <section class="container home-products-section">
+  <section class="home-products-band surface-light">
+    <div class="container home-products-section">
     <div class="section-header centered animate-on-scroll">
       <div class="section-eyebrow-tag">Flagship Solutions</div>
       <div class="section-header-line"></div>
@@ -245,11 +246,12 @@
         <i class="fas fa-arrow-right"></i>
       </a>
     </div>
+    </div>
   </section>
 @endif
 
 <!-- About Section -->
-<section class="home-about-section">
+<section class="home-about-section surface-light-alt">
   <div class="container">
     <div class="about-grid">
       <div class="about-content animate-on-scroll from-left">
@@ -311,7 +313,7 @@
       </div>
 
       <div class="about-showcase-wrapper animate-on-scroll from-right">
-        <div class="about-showcase-card">
+        <div class="about-showcase-card surface-dark-panel">
           <div class="about-showcase-grid-bg" aria-hidden="true"></div>
           <div class="about-showcase-ring" aria-hidden="true"></div>
           <div class="about-showcase-ring about-showcase-ring-inner" aria-hidden="true"></div>
@@ -347,7 +349,7 @@
 
 <!-- Client Testimonials Preview -->
 @if(isset($feedbacks) && $feedbacks->isNotEmpty())
-<section class="home-testimonials-section">
+<section class="home-testimonials-section surface-light">
   <div class="container">
     <div class="section-header centered animate-on-scroll">
       <div class="section-eyebrow-tag">Client Voices</div>

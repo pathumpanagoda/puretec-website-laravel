@@ -18,7 +18,8 @@
     </div>
   </section>
 
-  <section class="container" style="padding-bottom: var(--space-5xl);">
+  <section class="listing-body surface-light">
+    <div class="container">
     <div class="contact-grid">
       <!-- Contact Form -->
       <div class="contact-form-section contact-form-card animate-on-scroll from-left">
@@ -56,7 +57,7 @@
 
       <!-- Contact Info -->
       <div class="contact-info-section animate-on-scroll from-right">
-        <div class="contact-info-card">
+        <div class="contact-info-card surface-dark-panel">
           <h3 class="contact-info-title">Contact Information</h3>
 
           <div class="contact-info-list">
@@ -104,6 +105,7 @@
           </div>
         </div>
       </div>
+    </div>
     </div>
   </section>
 </div>

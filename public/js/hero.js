@@ -50,10 +50,7 @@
     }
 
     function getPalette() {
-      const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-      return isLight
-        ? { gold: '176, 131, 24', silver: '90, 102, 118' }
-        : { gold: '226, 184, 59', silver: '210, 220, 234' };
+      return { gold: '226, 184, 59', silver: '210, 220, 234' };
     }
 
     function drawParticle(p, palette) {

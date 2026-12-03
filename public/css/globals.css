@@ -121,64 +121,58 @@
   --sidebar-width: 260px;
 }
 
-/* ---- Light Theme ---- */
-[data-theme="light"] {
-  /* Backgrounds — Crisp Pearl & Cool Slate */
-  --bg-primary: #F6F7F9;
-  --bg-secondary: #ECEFF4;
-  --bg-tertiary: #E2E6EE;
+/* ---- Light Editorial Surface Scope (Alternating White / Pearl Sections) ---- */
+.surface-light,
+.surface-light-alt {
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F3F5F8;
+  --bg-tertiary: #EEF1F6;
   --bg-card: #FFFFFF;
-  --bg-card-hover: #F3F5F8;
-  --bg-overlay: rgba(246, 247, 249, 0.92);
-  --surface-glass: rgba(255, 255, 255, 0.82);
-  --surface-elevated: rgba(255, 255, 255, 0.96);
+  --bg-card-hover: #F7F9FC;
+  --surface-glass: rgba(255, 255, 255, 0.9);
+  --surface-elevated: #FFFFFF;
 
-  /* Gold + Steel Silver Palette */
   --accent-gold: #B08318;
-  --accent-gold-light: #D4A42B;
-  --accent-gold-dark: #8C650D;
+  --accent-gold-light: #9A6F0C;
+  --accent-gold-dark: #805A07;
   --accent-gold-glow: rgba(176, 131, 24, 0.22);
-  --accent-gold-subtle: rgba(176, 131, 24, 0.09);
+  --accent-gold-subtle: rgba(176, 131, 24, 0.08);
 
-  --accent-silver: #647080;
-  --accent-silver-light: #4A5564;
-  --accent-silver-dark: #374151;
-  --accent-silver-glow: rgba(100, 112, 128, 0.2);
-  --accent-silver-subtle: rgba(100, 112, 128, 0.09);
+  --accent-silver: #5A6575;
+  --accent-silver-light: #3F4957;
+  --accent-silver-dark: #252C37;
+  --accent-silver-glow: rgba(90, 101, 117, 0.18);
+  --accent-silver-subtle: rgba(90, 101, 117, 0.08);
 
-  /* Text */
-  --text-primary: #14171D;
+  --text-primary: #11141A;
   --text-secondary: #434B57;
-  --text-tertiary: #6E7787;
-  --text-gold: #946B10;
-  --text-silver: #4D5766;
+  --text-tertiary: #6C7584;
+  --text-gold: #9A6F0C;
+  --text-silver: #434B57;
 
-  /* Borders */
-  --border-primary: rgba(20, 23, 29, 0.09);
-  --border-gold: rgba(176, 131, 24, 0.36);
+  --border-primary: rgba(17, 20, 26, 0.11);
+  --border-gold: rgba(176, 131, 24, 0.38);
   --border-gold-strong: rgba(176, 131, 24, 0.65);
-  --border-silver: rgba(100, 112, 128, 0.28);
-  --border-silver-strong: rgba(74, 85, 100, 0.5);
+  --border-silver: rgba(63, 73, 87, 0.26);
+  --border-silver-strong: rgba(37, 44, 55, 0.55);
 
-  /* Gradients */
-  --gradient-gold: linear-gradient(135deg, #AD7E16 0%, #DEB035 50%, #92680E 100%);
-  --gradient-silver: linear-gradient(135deg, #6A7585 0%, #98A3B3 50%, #525C6B 100%);
-  --gradient-dual: linear-gradient(90deg, #B08318 0%, #DEB035 45%, #738091 75%, #4A5564 100%);
-  --gradient-gold-text: linear-gradient(95deg, #8C650D 0%, #C89722 45%, #5A6473 75%, #374151 100%);
-  --gradient-silver-text: linear-gradient(135deg, #272E38 0%, #5E6A7B 100%);
-  --gradient-gold-shimmer: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
-  --gradient-dark: linear-gradient(180deg, #F6F7F9 0%, #EBEEF3 100%);
-  --gradient-card: linear-gradient(155deg, rgba(255, 255, 255, 0.98) 0%, rgba(242, 245, 249, 0.94) 100%);
-  --gradient-hero: radial-gradient(ellipse 80% 55% at 50% 0%, rgba(176, 131, 24, 0.1) 0%, rgba(100, 112, 128, 0.06) 50%, transparent 70%);
+  --gradient-gold-text: linear-gradient(95deg, #8F650B 0%, #C6941E 45%, #475262 78%, #1A2029 100%);
+  --gradient-silver-text: linear-gradient(135deg, #1E242E 0%, #525E70 100%);
+  --gradient-card: linear-gradient(180deg, #FFFFFF 0%, #F9FAFC 100%);
 
-  /* Shadows — softer for light mode */
-  --shadow-sm: 0 4px 14px rgba(20, 23, 29, 0.05);
-  --shadow-md: 0 10px 28px rgba(20, 23, 29, 0.08);
-  --shadow-lg: 0 18px 44px rgba(20, 23, 29, 0.11);
-  --shadow-xl: 0 26px 60px rgba(20, 23, 29, 0.14);
-  --shadow-gold: 0 8px 26px rgba(176, 131, 24, 0.15);
-  --shadow-gold-strong: 0 14px 40px rgba(176, 131, 24, 0.24);
-  --shadow-silver: 0 8px 24px rgba(100, 112, 128, 0.12);
+  --shadow-sm: 0 2px 10px rgba(17, 20, 26, 0.04);
+  --shadow-md: 0 10px 26px rgba(17, 20, 26, 0.07);
+  --shadow-lg: 0 18px 40px rgba(17, 20, 26, 0.1);
+  --shadow-gold: 0 8px 24px rgba(176, 131, 24, 0.14);
+  --shadow-silver: 0 8px 24px rgba(63, 73, 87, 0.12);
+
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.surface-light-alt {
+  --bg-primary: #F3F5F8;
+  background: var(--bg-primary);
 }
 
 /* ---- Reset & Base ---- */
@@ -405,16 +399,19 @@ img {
   box-shadow: var(--shadow-silver);
 }
 
-[data-theme="light"] .btn-outline {
-  background: rgba(255, 255, 255, 0.8);
-  color: var(--accent-silver-dark);
-  border-color: var(--border-silver);
+.surface-light .btn-outline,
+.surface-light-alt .btn-outline {
+  background: #FFFFFF;
+  color: var(--text-primary);
+  border: 1px solid rgba(17, 20, 26, 0.24);
 }
 
-[data-theme="light"] .btn-outline:hover {
-  color: var(--text-primary);
-  background: rgba(100, 112, 128, 0.1);
-  border-color: var(--border-silver-strong);
+.surface-light .btn-outline:hover,
+.surface-light-alt .btn-outline:hover {
+  color: #11141A;
+  background: #EEF1F6;
+  border-color: #11141A;
+  box-shadow: 0 6px 18px rgba(17, 20, 26, 0.08);
 }
 
 .btn-ghost {
@@ -452,7 +449,18 @@ img {
 }
 
 .input-field:hover {
-  border-color: rgba(255, 255, 255, 0.12);
+  border-color: var(--border-silver);
+}
+
+.surface-light .input-field,
+.surface-light-alt .input-field {
+  background: #F7F9FC;
+  border-color: rgba(17, 20, 26, 0.16);
+}
+
+.surface-light .input-field:hover,
+.surface-light-alt .input-field:hover {
+  border-color: rgba(17, 20, 26, 0.34);
 }
 
 textarea.input-field {
@@ -723,26 +731,6 @@ textarea.input-field {
 .delay-700 { animation-delay: 700ms; }
 .delay-800 { animation-delay: 800ms; }
 
-/* ---- Light Theme Overrides ---- */
-[data-theme="light"] ::-webkit-scrollbar-track {
-  background: var(--bg-secondary);
-}
-
-[data-theme="light"] .glass {
-  background: rgba(255, 255, 255, 0.7);
-  border: 1px solid rgba(0, 0, 0, 0.06);
-}
-
-[data-theme="light"] .glass-gold {
-  background: rgba(255, 255, 255, 0.85);
-  border: 1px solid var(--border-gold);
-}
-
-[data-theme="light"] ::selection {
-  background: rgba(184, 146, 46, 0.25);
-  color: var(--text-primary);
-}
-
 /* ============================================
    RESPONSIVE BREAKPOINTS
    ============================================ */
@@ -781,13 +769,6 @@ textarea.input-field {
   .container {
     padding: 0 0.75rem;
   }
-}
-
-[data-theme="light"] body {
-  background:
-    radial-gradient(circle at 16% 0%, rgba(176, 131, 24, 0.065), transparent 42%),
-    radial-gradient(circle at 84% 8%, rgba(100, 112, 128, 0.065), transparent 40%),
-    var(--bg-primary);
 }
 
 @media (prefers-reduced-motion: reduce) {

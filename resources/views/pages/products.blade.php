@@ -15,7 +15,11 @@
           Explore our suite of premium software solutions and hardware products designed to elevate your business.
         </p>
       </div>
+    </div>
+  </section>
 
+  <section class="listing-body surface-light">
+    <div class="container">
       @if($categories->count() > 1)
       <div class="listing-filters animate-on-scroll stagger-1">
         @foreach($categories as $cat)
@@ -25,10 +29,6 @@
         @endforeach
       </div>
       @endif
-    </div>
-  </section>
-
-  <section class="container" style="padding-bottom: var(--space-5xl);">
     @if($filteredProducts->isEmpty())
       <div class="listing-empty animate-on-scroll scale-in">
         <i class="fas fa-box-open listing-empty-icon"></i>
@@ -71,6 +71,7 @@
         @endforeach
       </div>
     @endif
+    </div>
   </section>
 </div>
 @endsection

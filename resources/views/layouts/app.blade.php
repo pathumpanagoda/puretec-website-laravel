@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -29,17 +29,9 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <!-- CSS -->
-  <link rel="stylesheet" href="{{ asset('css/globals.css') }}?v=2.3">
-  <link rel="stylesheet" href="{{ asset('css/components.css') }}?v=2.3">
-  <link rel="stylesheet" href="{{ asset('css/pages.css') }}?v=2.3">
-
-  <!-- Theme init (prevent flash) -->
-  <script>
-    (function(){
-      var t = localStorage.getItem('puretec-theme') || 'dark';
-      document.documentElement.setAttribute('data-theme', t);
-    })();
-  </script>
+  <link rel="stylesheet" href="{{ asset('css/globals.css') }}?v=2.4">
+  <link rel="stylesheet" href="{{ asset('css/components.css') }}?v=2.4">
+  <link rel="stylesheet" href="{{ asset('css/pages.css') }}?v=2.4">
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -72,8 +64,8 @@
   @include('partials.footer')
 
   <!-- Scripts -->
-  <script src="{{ asset('js/main.js') }}?v=2.2"></script>
-  <script src="{{ asset('js/animations.js') }}?v=2.2"></script>
+  <script src="{{ asset('js/main.js') }}?v=2.4"></script>
+  <script src="{{ asset('js/animations.js') }}?v=2.4"></script>
   @stack('scripts')
 </body>
 </html>

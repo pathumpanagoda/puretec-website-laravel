@@ -8,6 +8,7 @@
   $galleryUrls = collect($allImages)->map(fn($img) => asset($img))->values()->all();
 @endphp
 
+<div class="detail-page-shell surface-light">
 <div class="detail-page animate-on-scroll">
   <a href="{{ route('products.index') }}" class="btn btn-ghost" style="margin-bottom: 20px;">
     <i class="fas fa-arrow-left"></i> Back to Products
@@ -126,6 +127,7 @@
     </div>
   </div>
 </div>
+</div>
 
 <!-- Lightbox Overlay -->
 <div class="lightbox-overlay">
@@ -151,6 +153,7 @@
     </div>
   </div>
 </div>
+
 @endsection
 
 @push('scripts')
