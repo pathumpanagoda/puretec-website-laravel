@@ -8,6 +8,7 @@
   <section class="listing-hero">
     <div class="container">
       <div class="section-header centered animate-on-scroll">
+        <div class="section-eyebrow-tag">Client Reviews</div>
         <div class="section-header-line"></div>
         <h1 class="section-header-title">Customer Feedbacks</h1>
         <p class="section-header-subtitle">

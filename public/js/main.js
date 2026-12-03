@@ -178,14 +178,46 @@
     });
   }
 
+  // ====== SCROLL PROGRESS BAR ======
+  function initScrollProgress() {
+    const bar = document.getElementById('scrollProgress');
+    if (!bar) return;
+
+    function updateProgress() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      bar.style.width = `${pct}%`;
+    }
+
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  // ====== CARD CURSOR SPOTLIGHT ======
+  function initCardSpotlights() {
+    const cards = document.querySelectorAll('.product-card, .service-card, .bento-card, .stat-item');
+    if (!cards.length) return;
+
+    cards.forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      });
+    });
+  }
+
   // ====== INIT ======
   document.addEventListener('DOMContentLoaded', () => {
     initThemeToggle();
     initNavbarScroll();
+    initScrollProgress();
     initMobileDrawer();
     initWhatsAppTooltip();
     initSmoothScroll();
     initPartnersMarquee();
+    initCardSpotlights();
   });
 
 })();

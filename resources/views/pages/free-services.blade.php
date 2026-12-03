@@ -8,6 +8,7 @@
   <section class="listing-hero">
     <div class="container">
       <div class="section-header centered animate-on-scroll">
+        <div class="section-eyebrow-tag">Community &amp; Utilities</div>
         <div class="section-header-line"></div>
         <h1 class="section-header-title">Free Services</h1>
         <p class="section-header-subtitle">
@@ -45,7 +46,10 @@
           </div>
 
           <div class="product-card-action-row">
-            <a href="{{ route('free-services.show', $service->id) }}" class="btn btn-gold" style="width: 100%; text-align: center;">Learn More</a>
+            <a href="{{ route('free-services.show', $service->id) }}" class="btn btn-gold" style="width: 100%; text-align: center;">
+              <span>Learn More</span>
+              <i class="fas fa-arrow-right"></i>
+            </a>
           </div>
           <div class="product-card-border-glow"></div>
         </div>

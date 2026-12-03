@@ -8,6 +8,7 @@
   <section class="listing-hero">
     <div class="container">
       <div class="section-header centered animate-on-scroll">
+        <div class="section-eyebrow-tag">Solutions Catalog</div>
         <div class="section-header-line"></div>
         <h1 class="section-header-title">Our Products</h1>
         <p class="section-header-subtitle">
@@ -60,7 +61,10 @@
           </div>
 
           <div class="product-card-action-row">
-            <a href="{{ route('products.show', $product->id) }}" class="btn btn-outline" style="width: 100%; text-align: center;">View Details</a>
+            <a href="{{ route('products.show', $product->id) }}" class="btn btn-outline" style="width: 100%; text-align: center;">
+              <span>View Details</span>
+              <i class="fas fa-arrow-right"></i>
+            </a>
           </div>
           <div class="product-card-border-glow"></div>
         </div>

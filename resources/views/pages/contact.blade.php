@@ -8,6 +8,7 @@
   <section class="contact-hero">
     <div class="container">
       <div class="section-header centered animate-on-scroll">
+        <div class="section-eyebrow-tag">Start a Conversation</div>
         <div class="section-header-line"></div>
         <h1 class="section-header-title">Get in Touch</h1>
         <p class="section-header-subtitle">
@@ -20,7 +21,7 @@
   <section class="container" style="padding-bottom: var(--space-5xl);">
     <div class="contact-grid">
       <!-- Contact Form -->
-      <div class="contact-form-section animate-on-scroll from-left">
+      <div class="contact-form-section contact-form-card animate-on-scroll from-left">
         <h2 class="contact-form-title">Send us a message</h2>
         <p class="contact-form-subtitle">Fill out the form below and our team will get back to you within 24 hours.</p>
 
@@ -46,7 +47,10 @@
             <textarea name="message" class="input-field" rows="6" placeholder="Tell us about your project..." required></textarea>
           </div>
 
-          <button type="submit" class="btn btn-gold contact-form-submit">Send Message</button>
+          <button type="submit" class="btn btn-gold contact-form-submit">
+            <span>Send Message</span>
+            <i class="fas fa-paper-plane"></i>
+          </button>
         </form>
       </div>
 

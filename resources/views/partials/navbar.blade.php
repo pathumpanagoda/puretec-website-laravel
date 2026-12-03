@@ -44,6 +44,11 @@
           <span class="theme-toggle-icon">🌙</span>
         </div>
       </button>
+
+      <a href="{{ route('contact.index') }}" class="navbar-cta-btn">
+        <span>Start Project</span>
+        <i class="fas fa-arrow-right"></i>
+      </a>
     </div>
 
     <!-- Mobile Controls -->
@@ -94,6 +99,9 @@
   </div>
 
   <div class="navbar-drawer-footer">
+    <a href="{{ route('contact.index') }}" class="btn btn-gold" style="width: 100%; margin-bottom: 1rem;">
+      Start a Project <i class="fas fa-arrow-right"></i>
+    </a>
     <p class="navbar-drawer-tagline">The Art of Refined Technology</p>
   </div>
 </div>

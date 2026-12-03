@@ -1,16 +1,17 @@
 <!-- Footer -->
 <footer class="footer">
   <div class="footer-top-border"></div>
+  <div class="footer-ambient-glow" aria-hidden="true"></div>
   <div class="footer-container">
 
     <!-- Brand Column -->
     <div class="footer-column">
       <div class="footer-brand animate-on-scroll scale-in">
-        <img src="{{ asset('assets/cover-logo.svg') }}" alt="Puretec Cover Logo" class="footer-cover-logo">
+        <img src="{{ asset('assets/primary-logo.png') }}" alt="Puretec — The Art of Refined Technology" class="footer-cover-logo">
       </div>
       <p class="footer-description animate-on-scroll">
-        We specialize in crafting exceptional digital experiences. From web development to UI/UX design,
-        our solutions are tailored to elevate your business in the modern digital landscape.
+        We specialize in crafting exceptional digital experiences. From custom software and POS systems to modern web
+        applications and digital growth, our solutions elevate your business in the modern digital landscape.
       </p>
       <div class="footer-social-links animate-on-scroll stagger-2">
         <a href="https://facebook.com/pureteclk" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Facebook">
@@ -67,27 +68,32 @@
       <div class="footer-divider"></div>
       <div class="footer-contact-list">
         <a href="mailto:{{ config('puretec.contact.email') }}" class="footer-contact-item">
-          <i class="fas fa-envelope footer-contact-icon"></i>
+          <span class="footer-contact-icon-wrap"><i class="fas fa-envelope footer-contact-icon"></i></span>
           <span>{{ config('puretec.contact.email') }}</span>
         </a>
         <a href="tel:{{ config('puretec.contact.phone') }}" class="footer-contact-item">
-          <i class="fas fa-phone-alt footer-contact-icon"></i>
+          <span class="footer-contact-icon-wrap"><i class="fas fa-phone-alt footer-contact-icon"></i></span>
           <span>{{ config('puretec.contact.phone') }}</span>
         </a>
         <div class="footer-contact-item">
-          <i class="fas fa-map-marker-alt footer-contact-icon"></i>
-          <span>Sri Lanka</span>
+          <span class="footer-contact-icon-wrap"><i class="fas fa-map-marker-alt footer-contact-icon"></i></span>
+          <span>Sri Lanka · Serving Worldwide</span>
         </div>
+      </div>
+      <div class="footer-status-pill">
+        <span class="footer-status-dot"></span>
+        <span>Accepting new projects</span>
       </div>
     </div>
 
   </div>
 
   <div class="footer-bottom-bar">
-    <div class="footer-container" style="display: flex; justify-content: center; text-align: center;">
+    <div class="footer-container footer-bottom-inner">
       <p class="footer-copyright">
-        &copy; {{ date('Y') }} Puretec. All rights reserved. Designed &amp; Developed by Puretec Team.
+        &copy; {{ date('Y') }} Puretec. All rights reserved. Crafted by Puretec Team.
       </p>
+      <p class="footer-tagline-mini">The Art of Refined Technology</p>
     </div>
   </div>
 </footer>

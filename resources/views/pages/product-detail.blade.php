@@ -56,7 +56,7 @@
     </div>
 
     <!-- Details -->
-    <div class="detail-info-col animate-on-scroll from-right">
+    <div class="detail-info-col detail-info-panel animate-on-scroll from-right">
       <div class="detail-category-badge">{{ $product->category }}</div>
       <h1 class="detail-name">{{ $product->name }}</h1>
 
@@ -66,8 +66,21 @@
 
       <p class="detail-description">{!! nl2br(e($product->description)) !!}</p>
 
-      <div style="margin-top: 40px; display: flex; gap: 16px;">
-        <a href="{{ route('contact.index', ['subject' => 'Inquiry about ' . $product->name]) }}" class="btn btn-gold" style="flex: 1; text-align: center;">Inquire Now</a>
+      <div class="detail-highlights">
+        <span><i class="fas fa-shield-alt"></i> Enterprise Ready</span>
+        <span><i class="fas fa-headset"></i> 24/7 Support</span>
+        <span><i class="fas fa-bolt"></i> Fast Onboarding</span>
+      </div>
+
+      <div class="detail-actions">
+        <a href="{{ route('contact.index', ['subject' => 'Inquiry about ' . $product->name]) }}" class="btn btn-gold" style="flex: 1; text-align: center;">
+          <span>Inquire Now</span>
+          <i class="fas fa-arrow-right"></i>
+        </a>
+        <a href="https://wa.me/{{ config('puretec.contact.whatsapp') }}?text={{ urlencode('Hello Puretec, I would like to inquire about ' . $product->name) }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+          <i class="fab fa-whatsapp"></i>
+          <span>WhatsApp</span>
+        </a>
       </div>
     </div>
   </div>

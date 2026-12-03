@@ -15,7 +15,7 @@
   <meta property="og:title" content="{{ $fullTitle }}">
   <meta property="og:description" content="@yield('description', config('puretec.site_description'))">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="{{ asset('assets/cover-logo.svg') }}">
+  <meta property="og:image" content="{{ asset('assets/primary-logo.png') }}">
 
   <!-- Favicon -->
   <link rel="icon" href="{{ asset('assets/logo.png') }}" type="image/png">
@@ -23,15 +23,15 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
 
   <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
   <!-- CSS -->
-  <link rel="stylesheet" href="{{ asset('css/globals.css') }}">
-  <link rel="stylesheet" href="{{ asset('css/components.css') }}">
-  <link rel="stylesheet" href="{{ asset('css/pages.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/globals.css') }}?v=2.1">
+  <link rel="stylesheet" href="{{ asset('css/components.css') }}?v=2.1">
+  <link rel="stylesheet" href="{{ asset('css/pages.css') }}?v=2.1">
 
   <!-- Theme init (prevent flash) -->
   <script>
@@ -60,6 +60,7 @@
   @stack('styles')
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   @include('partials.navbar')
 
@@ -71,8 +72,8 @@
   @include('partials.footer')
 
   <!-- Scripts -->
-  <script src="{{ asset('js/main.js') }}"></script>
-  <script src="{{ asset('js/animations.js') }}"></script>
+  <script src="{{ asset('js/main.js') }}?v=2.0"></script>
+  <script src="{{ asset('js/animations.js') }}?v=2.0"></script>
   @stack('scripts')
 </body>
 </html>

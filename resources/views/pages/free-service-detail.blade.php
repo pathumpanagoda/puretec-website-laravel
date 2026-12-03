@@ -56,16 +56,30 @@
     </div>
 
     <!-- Details -->
-    <div class="detail-info-col animate-on-scroll from-right">
+    <div class="detail-info-col detail-info-panel animate-on-scroll from-right">
+      <div class="detail-category-badge">Complimentary Service</div>
       <div style="font-size: 2rem; margin-bottom: 10px;">{{ $service->icon }}</div>
       <h1 class="detail-name">{{ $service->title }}</h1>
 
-      <div class="detail-price" style="color: #28a745;">Free</div>
+      <div class="detail-price" style="color: #4ade80;">Free</div>
 
       <p class="detail-description">{!! nl2br(e($service->description)) !!}</p>
 
-      <div style="margin-top: 40px; display: flex; gap: 16px;">
-        <a href="{{ route('contact.index', ['subject' => 'Inquiry about Free Service: ' . $service->title]) }}" class="btn btn-gold" style="flex: 1; text-align: center;">Get Started Now</a>
+      <div class="detail-highlights">
+        <span><i class="fas fa-check-circle"></i> 100% Free</span>
+        <span><i class="fas fa-bolt"></i> Quick Setup</span>
+        <span><i class="fas fa-headset"></i> Puretec Support</span>
+      </div>
+
+      <div class="detail-actions">
+        <a href="{{ route('contact.index', ['subject' => 'Inquiry about Free Service: ' . $service->title]) }}" class="btn btn-gold" style="flex: 1; text-align: center;">
+          <span>Get Started Now</span>
+          <i class="fas fa-arrow-right"></i>
+        </a>
+        <a href="https://wa.me/{{ config('puretec.contact.whatsapp') }}?text={{ urlencode('Hello Puretec, I would like to get started with ' . $service->title) }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+          <i class="fab fa-whatsapp"></i>
+          <span>WhatsApp</span>
+        </a>
       </div>
     </div>
   </div>

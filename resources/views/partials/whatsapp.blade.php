@@ -6,9 +6,12 @@
 <div class="whatsapp-wrapper animate-on-scroll">
   <div class="whatsapp-tooltip">
     <button class="whatsapp-tooltip-close" aria-label="Close tooltip"><i class="fas fa-times"></i></button>
+    <div class="whatsapp-tooltip-badge">
+      <span class="whatsapp-online-dot"></span> Online now
+    </div>
     <p class="whatsapp-tooltip-text">
       <strong>Need help?</strong><br>
-      Chat with us on WhatsApp! We usually reply in a few minutes.
+      Chat with us on WhatsApp! We usually reply in minutes.
     </p>
   </div>
 
