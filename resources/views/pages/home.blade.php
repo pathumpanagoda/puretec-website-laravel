@@ -39,13 +39,6 @@
         <i class="fas fa-paper-plane"></i>
       </a>
     </div>
-
-    <div class="hero-pillars animate-on-scroll stagger-4">
-      <span class="hero-pillar"><i class="fas fa-code"></i> Custom Software</span>
-      <span class="hero-pillar"><i class="fas fa-cash-register"></i> Cloud &amp; Offline POS</span>
-      <span class="hero-pillar"><i class="fas fa-globe"></i> Web Platforms</span>
-      <span class="hero-pillar"><i class="fas fa-chart-line"></i> Digital Growth</span>
-    </div>
   </div>
 
   <a href="#capabilities" class="hero-scroll-cue" aria-label="Scroll to explore">
