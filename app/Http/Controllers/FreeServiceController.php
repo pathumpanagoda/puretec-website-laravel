@@ -7,7 +7,9 @@ use App\Models\FreeServiceReview;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
 use Illuminate\View\View;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class FreeServiceController extends Controller
 {
@@ -39,6 +41,30 @@ class FreeServiceController extends Controller
             'allImages' => $allImages->all(),
             'reviews' => $service->reviews,
         ]);
+    }
+
+    public function download(string $id): BinaryFileResponse|RedirectResponse
+    {
+        $service = FreeService::find($id);
+
+        if (! $service) {
+            return redirect()->route('free-services.index');
+        }
+
+        if (filled($service->downloadFile)) {
+            $filepath = public_path($service->downloadFile);
+            if (File::exists($filepath)) {
+                $downloadName = $service->downloadFileName ?: basename($filepath);
+
+                return response()->download($filepath, $downloadName);
+            }
+        }
+
+        if (filled($service->downloadUrl)) {
+            return redirect()->away($service->downloadUrl);
+        }
+
+        return redirect()->route('free-services.show', $service->id);
     }
 
     public function storeReview(Request $request): JsonResponse

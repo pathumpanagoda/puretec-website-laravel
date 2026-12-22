@@ -31,6 +31,9 @@
         @foreach($services as $index => $service)
         <div class="service-card animate-on-scroll stagger-{{ ($index % 4) + 1 }}">
           <div class="product-card-image-wrapper">
+            @if($service->hasDownload())
+              <span class="product-card-category"><i class="fas fa-download"></i> Free App</span>
+            @endif
             @if($service->imageUrl)
               <img src="{{ asset($service->imageUrl) }}" alt="{{ $service->title }}" class="product-card-image">
             @else
@@ -46,11 +49,27 @@
             <p class="product-card-description">{{ \Illuminate\Support\Str::limit($service->description, 120) }}</p>
           </div>
 
-          <div class="product-card-action-row">
-            <a href="{{ route('free-services.show', $service->id) }}" class="btn btn-gold" style="width: 100%; text-align: center;">
-              <span>Learn More</span>
-              <i class="fas fa-arrow-right"></i>
-            </a>
+          <div class="product-card-action-row" @if($service->hasDownload()) style="display: flex; gap: 10px; flex-wrap: wrap;" @endif>
+            @if($service->hasDownload())
+              <a
+                href="{{ $service->downloadHref() }}"
+                @if($service->isExternalDownload()) target="_blank" rel="noopener noreferrer" @endif
+                class="btn btn-gold"
+                style="flex: 1 1 120px; padding: 0.78rem 1rem; text-align: center;"
+              >
+                <i class="fas fa-download"></i>
+                <span>Download</span>
+              </a>
+              <a href="{{ route('free-services.show', $service->id) }}" class="btn btn-outline" style="flex: 1 1 110px; padding: 0.78rem 1rem; text-align: center;">
+                <span>Details</span>
+                <i class="fas fa-arrow-right"></i>
+              </a>
+            @else
+              <a href="{{ route('free-services.show', $service->id) }}" class="btn btn-gold" style="width: 100%; text-align: center;">
+                <span>Learn More</span>
+                <i class="fas fa-arrow-right"></i>
+              </a>
+            @endif
           </div>
           <div class="product-card-border-glow"></div>
         </div>

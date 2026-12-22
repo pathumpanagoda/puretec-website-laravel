@@ -26,6 +26,7 @@
         <tr>
           <th>Image / Icon</th>
           <th>Title</th>
+          <th>Download</th>
           <th>Description</th>
           <th>Actions</th>
         </tr>
@@ -41,6 +42,19 @@
               @endif
             </td>
             <td style="color: var(--text-primary); font-weight: 500;">{{ $service->title }}</td>
+            <td>
+              @if(filled($service->downloadFile))
+                <span style="color: var(--accent-gold); font-size: 0.82rem; font-weight: 600;">
+                  <i class="fas fa-file-arrow-down"></i> {{ $service->downloadLabel() }}
+                </span>
+              @elseif(filled($service->downloadUrl))
+                <span style="color: #4ade80; font-size: 0.82rem; font-weight: 600;">
+                  <i class="fas fa-link"></i> External Link
+                </span>
+              @else
+                <span style="color: var(--text-tertiary);">—</span>
+              @endif
+            </td>
             <td style="max-width: 300px;">{{ \Illuminate\Support\Str::limit($service->description, 80) }}</td>
             <td>
               <div class="admin-actions">

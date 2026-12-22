@@ -12,6 +12,14 @@ trait HandlesUploads
      */
     protected function storeUploadedImage(UploadedFile $file, string $subDir = ''): string
     {
+        return $this->storeUploadedFile($file, $subDir);
+    }
+
+    /**
+     * Store any uploaded file into public/uploads (or a subdirectory) and return its relative URL.
+     */
+    protected function storeUploadedFile(UploadedFile $file, string $subDir = ''): string
+    {
         $relativeDir = 'uploads'.($subDir ? '/'.trim($subDir, '/') : '');
         $destinationDir = public_path($relativeDir);
 
@@ -20,7 +28,7 @@ trait HandlesUploads
         }
 
         $ext = strtolower($file->getClientOriginalExtension());
-        $filename = generate_cuid(16).'_'.time().'_'.random_int(100, 999).'.'.$ext;
+        $filename = generate_cuid(16).'_'.time().'_'.random_int(100, 999).($ext ? '.'.$ext : '');
         $file->move($destinationDir, $filename);
 
         return $relativeDir.'/'.$filename;

@@ -21,8 +21,47 @@ class FreeService extends Model
         'description',
         'icon',
         'imageUrl',
+        'downloadUrl',
+        'downloadFile',
+        'downloadFileName',
         'driveFileId',
     ];
+
+    public function hasDownload(): bool
+    {
+        return filled($this->downloadFile) || filled($this->downloadUrl);
+    }
+
+    public function isExternalDownload(): bool
+    {
+        return blank($this->downloadFile) && filled($this->downloadUrl);
+    }
+
+    public function downloadHref(): ?string
+    {
+        if (filled($this->downloadFile)) {
+            return route('free-services.download', $this->id);
+        }
+
+        if (filled($this->downloadUrl)) {
+            return $this->downloadUrl;
+        }
+
+        return null;
+    }
+
+    public function downloadLabel(): string
+    {
+        if (filled($this->downloadFileName)) {
+            return $this->downloadFileName;
+        }
+
+        if (filled($this->downloadFile)) {
+            return basename($this->downloadFile);
+        }
+
+        return 'External Link';
+    }
 
     public function images(): HasMany
     {

@@ -31,6 +31,8 @@
       <textarea name="description" class="input-field" rows="4" required>{{ $service->description }}</textarea>
     </div>
 
+    @include('admin.free-services._download-field', ['service' => $service])
+
     <div class="admin-form-field">
       <label class="input-label">Append New Images</label>
       <div class="admin-upload-area" id="upload-trigger">
@@ -115,18 +117,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const formData = new FormData(form);
     formData.delete('files[]');
     selectedFiles.forEach(file => formData.append('files[]', file));
+    formData.delete('app_file');
+    const selectedAppFile = window.getSelectedAppFile ? window.getSelectedAppFile() : null;
+    if (selectedAppFile) {
+      formData.append('app_file', selectedAppFile);
+    }
 
     try {
       const res = await adminFetch('{{ route("admin.free-services.save") }}', {
         method: 'POST',
         body: formData
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (res.ok && data.success) {
         showToast('Service updated successfully!', 'success');
         setTimeout(() => window.location.href = '{{ route("admin.free-services.index") }}', 600);
       } else {
-        showToast(data.message || data.error || 'Failed to update service', 'error');
+        const msg = data.message || data.error || (res.status === 413 ? 'Uploaded file exceeds server size limit' : 'Failed to update service');
+        showToast(msg, 'error');
         submitBtn.disabled = false;
         submitBtn.textContent = 'Save Changes';
       }

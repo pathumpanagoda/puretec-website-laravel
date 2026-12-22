@@ -31,7 +31,7 @@
   <!-- CSS -->
   <link rel="stylesheet" href="{{ asset('css/globals.css') }}?v=2.8">
   <link rel="stylesheet" href="{{ asset('css/components.css') }}?v=2.9">
-  <link rel="stylesheet" href="{{ asset('css/pages.css') }}?v=2.9">
+  <link rel="stylesheet" href="{{ asset('css/pages.css') }}?v=2.10">
 
   <!-- Structured Data -->
   <script type="application/ld+json">

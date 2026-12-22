@@ -434,6 +434,20 @@ a.contact-info-value:hover {
   flex-wrap: wrap;
 }
 
+.detail-file-meta {
+  margin-top: var(--space-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--text-tertiary);
+  word-break: break-all;
+}
+
+.detail-file-meta i {
+  color: var(--accent-gold);
+}
+
 
 /* ====== IMAGE GALLERY ====== */
 .gallery-container {

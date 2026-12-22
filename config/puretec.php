@@ -18,6 +18,7 @@ return [
 
     'uploads' => [
         'max_size_kb' => 10240, // 10MB
+        'app_max_size_kb' => (int) env('PURETEC_APP_MAX_SIZE_KB', 102400), // 100MB
         'allowed_mimes' => ['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg'],
     ],
 ];

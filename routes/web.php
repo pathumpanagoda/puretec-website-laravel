@@ -21,6 +21,7 @@ Route::get('/products', [ProductController::class, 'index'])->name('products.ind
 Route::get('/products/{id}', [ProductController::class, 'show'])->name('products.show');
 Route::get('/free-services', [FreeServiceController::class, 'index'])->name('free-services.index');
 Route::get('/free-services/{id}', [FreeServiceController::class, 'show'])->name('free-services.show');
+Route::get('/free-services/{id}/download', [FreeServiceController::class, 'download'])->name('free-services.download');
 Route::get('/customer-feedbacks', [FeedbackController::class, 'index'])->name('feedbacks.index');
 Route::get('/contact', [ContactController::class, 'index'])->name('contact.index');
 
