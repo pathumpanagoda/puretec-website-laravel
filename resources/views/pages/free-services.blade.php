@@ -66,7 +66,7 @@
               </a>
             @else
               <a href="{{ route('free-services.show', $service->id) }}" class="btn btn-gold" style="width: 100%; text-align: center;">
-                <span>Learn More</span>
+                <span>Details</span>
                 <i class="fas fa-arrow-right"></i>
               </a>
             @endif
