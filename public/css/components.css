@@ -779,11 +779,22 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: #0b0a08;
-  background: var(--gradient-gold);
+  color: #f7f8fa;
+  background: rgba(11, 13, 17, 0.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-right: 1px solid rgba(255, 255, 255, 0.22);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
   border-radius: 0;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  box-shadow: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   z-index: 2;
+}
+
+.product-card-category i {
+  color: #F7D86B;
 }
 
 .product-card-image-overlay {
