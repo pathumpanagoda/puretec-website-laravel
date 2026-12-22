@@ -65,7 +65,7 @@ class FreeServiceController extends Controller
         }
 
         $mainImage = $uploadedUrls[0] ?? null;
-        $icon = trim($validated['icon'] ?? '') ?: '⚡';
+        $icon = filled(trim($validated['icon'] ?? '')) ? trim($validated['icon']) : null;
         $downloadType = $validated['download_type'] ?? 'none';
 
         $isNew = empty($validated['id']);

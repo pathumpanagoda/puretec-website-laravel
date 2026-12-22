@@ -38,7 +38,11 @@
               <img src="{{ asset($service->imageUrl) }}" alt="{{ $service->title }}" class="product-card-image">
             @else
               <div class="product-card-placeholder">
-                <span style="font-size: 3rem; opacity: 0.5;">{{ $service->icon }}</span>
+                @if(filled($service->icon))
+                  <span style="font-size: 3rem; opacity: 0.5;">{{ $service->icon }}</span>
+                @else
+                  <i class="fas fa-bolt product-card-placeholder-icon"></i>
+                @endif
               </div>
             @endif
             <div class="product-card-image-overlay"></div>

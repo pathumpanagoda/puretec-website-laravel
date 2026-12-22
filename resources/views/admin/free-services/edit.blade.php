@@ -21,8 +21,8 @@
         <input type="text" name="title" class="input-field" value="{{ $service->title }}" required>
       </div>
       <div class="admin-form-field">
-        <label class="input-label">Icon (Emoji)</label>
-        <input type="text" name="icon" class="input-field" value="{{ $service->icon }}">
+        <label class="input-label">Icon (Emoji, Optional)</label>
+        <input type="text" name="icon" class="input-field" value="{{ $service->icon }}" placeholder="e.g. ⚡, 🚀, 💻 (optional)">
       </div>
     </div>
 

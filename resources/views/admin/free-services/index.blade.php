@@ -38,7 +38,13 @@
               @if($service->imageUrl)
                 <img src="{{ asset($service->imageUrl) }}" alt="{{ $service->title }}" class="admin-table-image">
               @else
-                <div class="admin-table-image" style="background: var(--bg-tertiary); display: flex; align-items: center; justify-content: center; border: none; font-size: 1.5rem;">{{ $service->icon }}</div>
+                <div class="admin-table-image" style="background: var(--bg-tertiary); display: flex; align-items: center; justify-content: center; border: none; font-size: 1.5rem;">
+                  @if(filled($service->icon))
+                    {{ $service->icon }}
+                  @else
+                    <i class="fas fa-bolt" style="opacity: 0.35; font-size: 1.1rem;"></i>
+                  @endif
+                </div>
               @endif
             </td>
             <td style="color: var(--text-primary); font-weight: 500;">{{ $service->title }}</td>

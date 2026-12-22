@@ -51,7 +51,11 @@
         </div>
       @else
         <div class="gallery-container" style="background: var(--bg-tertiary); display: flex; align-items: center; justify-content: center; height: 400px; border-radius: 16px;">
-          <span style="font-size: 5rem; opacity: 0.3;">{{ $service->icon }}</span>
+          @if(filled($service->icon))
+            <span style="font-size: 5rem; opacity: 0.3;">{{ $service->icon }}</span>
+          @else
+            <i class="fas fa-bolt" style="font-size: 4rem; opacity: 0.25; color: var(--accent-gold);"></i>
+          @endif
         </div>
       @endif
     </div>
@@ -59,7 +63,9 @@
     <!-- Details -->
     <div class="detail-info-col detail-info-panel animate-on-scroll from-right">
       <div class="detail-category-badge">Complimentary Service</div>
-      <div style="font-size: 2rem; margin-bottom: 10px;">{{ $service->icon }}</div>
+      @if(filled($service->icon))
+        <div style="font-size: 2rem; margin-bottom: 10px;">{{ $service->icon }}</div>
+      @endif
       <h1 class="detail-name">{{ $service->title }}</h1>
 
       <div class="detail-price" style="color: #4ade80;">Free</div>

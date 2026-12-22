@@ -19,8 +19,8 @@
         <input type="text" name="title" class="input-field" placeholder="Enter service title" required>
       </div>
       <div class="admin-form-field">
-        <label class="input-label">Icon (Emoji)</label>
-        <input type="text" name="icon" class="input-field" value="⚡" placeholder="e.g. ⚡, 🚀, 💻">
+        <label class="input-label">Icon (Emoji, Optional)</label>
+        <input type="text" name="icon" class="input-field" placeholder="e.g. ⚡, 🚀, 💻 (optional)">
       </div>
     </div>
 
