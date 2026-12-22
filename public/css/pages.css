@@ -9,7 +9,7 @@
 }
 
 .listing-hero {
-  padding: var(--space-4xl) 0 var(--space-3xl);
+  padding: var(--space-xl) 0 var(--space-lg);
   background:
     radial-gradient(ellipse 50% 60% at 35% 0%, rgba(226, 184, 59, 0.14), transparent 68%),
     radial-gradient(ellipse 50% 60% at 65% 0%, rgba(203, 212, 224, 0.11), transparent 68%),
@@ -20,6 +20,18 @@
 
 .listing-hero .section-header {
   margin-bottom: 0;
+}
+
+.listing-hero .section-eyebrow-tag {
+  margin-bottom: var(--space-sm);
+}
+
+.listing-hero .section-header-line {
+  margin-bottom: var(--space-md);
+}
+
+.listing-hero .section-header-title {
+  margin-bottom: var(--space-sm);
 }
 
 .listing-body {

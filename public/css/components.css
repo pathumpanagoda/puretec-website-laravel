@@ -865,7 +865,7 @@
 
 .surface-light .product-card-image-overlay,
 .surface-light-alt .product-card-image-overlay {
-  background: linear-gradient(to top, rgba(255, 255, 255, 0.96) 0%, transparent 100%);
+  display: none;
 }
 
 .surface-light .product-card,
